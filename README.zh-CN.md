@@ -6,7 +6,9 @@
 
 **English version:** [README.md](README.md)
 
-一个免费的 [Claude Skill](https://www.anthropic.com/news/skills)，可以在你自己的 AI 助手里对你进行 CFA 一级知识测验，根据 CFA 协会官方公布的各科目考试权重，自动把追加题目集中在你真正薄弱的科目上，最后给出一份优先级明确的复习计划——全程在你自己的对话里完成，不会把任何数据发送到其他地方。
+一个与具体 Agent 平台解耦的 CFA 一级备考技能包：它会测试你的 CFA 一级知识，根据答题表现和 CFA 协会公布的科目权重调整追加题目，最后生成一份优先级清晰的复习计划。
+
+核心内容由 Markdown 指令和本地参考文件组成，不依赖某一家模型厂商的专用 API。OpenAI Codex、兼容 Claude Skills 的客户端可以直接使用；其他支持可复用指令和本地资源的 AI Agent 也可以按各自平台的方式接入。
 
 > 本工具与 CFA 协会（CFA Institute）没有任何关联，未获得其认可或赞助。CFA® 是 CFA 协会拥有的注册商标。这是一个独立的、非官方的练习工具。
 
@@ -18,28 +20,43 @@
 
 它绝不会预测官方分数、百分位或通过概率——这只是一个方向性的信号，不能替代完整的模拟考试和官方课程材料。
 
-## 为什么它是私密的
+## 数据处理说明
 
-整个测验都在你和自己 AI 助手的对话中完成。你的答题内容不会被收集、存储，也不会发送到任何服务器。题库和评分逻辑全部保存在这个仓库的文件里。
+本仓库没有后端服务、账户系统、数据分析或遥测功能，也不会自行收集或传输你的答案。题库和诊断逻辑都保存在本地文件中，测验则在你所使用的 AI 对话里进行。
 
-## 使用方法
+不过，你选择的 AI 应用或模型服务商仍可能按照其自身设置和隐私政策处理、保存或传输对话内容。请先了解相关条款，不要在测验中提供个人敏感信息。
 
-**Claude（Claude Code、Claude Desktop，或任何兼容 Claude Skills 的客户端）：**
+## 兼容性与安装
+
+请始终把 `SKILL.md`、`questions.md` 和 `references/` 放在同一个技能目录中。核心诊断不需要调用特定平台的 API 或外部服务。
+
+### OpenAI Codex
 
 1. 克隆或下载这个仓库。
-2. 把整个文件夹复制到你的 skills 目录下，例如 `~/.claude/skills/cfa-readiness-check/`（`SKILL.md`、`questions.md` 和 `references/` 要放在一起）。
+2. 把整个文件夹复制到 `$CODEX_HOME/skills/cfa-readiness-check/`；如果没有设置 `CODEX_HOME`，则使用 `~/.codex/skills/cfa-readiness-check/`。
 3. 在新的对话里说类似"帮我测一下 CFA 一级水平"或"我准备得怎么样了"这样的话即可开始。
 
-**其他 Agent 平台：** 参见 `agents/openai.yaml` 作为示例配置，把 `SKILL.md` 里的说明适配到你所用平台的 skill/tool 格式即可。
+可选的 `agents/openai.yaml` 只提供 Codex 界面显示和调用所需的元数据，不会改变核心诊断逻辑。
+
+### 兼容 Claude Skills 的客户端
+
+1. 克隆或下载这个仓库。
+2. 把整个文件夹复制到 `~/.claude/skills/cfa-readiness-check/`，或客户端指定的技能目录。
+3. 新建对话，然后要求 AI 检查你的 CFA 一级备考情况。
+
+### 其他 AI Agent
+
+如果你的 Agent 支持文件夹式技能或可复用的指令包，请按照该平台的技能安装方式添加本目录。否则，可以把 `SKILL.md` 作为运行指令，并让 Agent 同时读取 `questions.md` 与 `references/`。不同平台的发现机制、工具格式和清单文件并不统一，因此除 Codex 和兼容 Claude Skills 的客户端之外，不能承诺开箱即用。
 
 ## 仓库内容
 
-| 文件 | 说明 |
-|---|---|
-| `SKILL.md` | AI 助手运行测验、生成报告所依据的完整指令 |
-| `questions.md` | 60 道原创题目（20 道覆盖扫描题 + 40 道自适应题库），每题附正确答案和简要解析 |
-| `references/exam-weights.md` | CFA 协会官方公布的一级各科目权重区间，已标注来源和核实日期，用于自适应阶段的优先级排序 |
-| `agents/openai.yaml` | 供非 Claude 平台使用的示例配置文件 |
+| 路径 | 作用 | 平台依赖 |
+|---|---|---|
+| `SKILL.md` | 运行诊断和生成报告的完整指令 | Agent 中立核心 |
+| `questions.md` | 60 道原创题目：20 道覆盖扫描题和 40 道自适应题 | Agent 中立核心 |
+| `references/exam-weights.md` | 已标注来源和核实日期的 CFA 一级科目权重区间 | Agent 中立核心 |
+| `agents/openai.yaml` | OpenAI Codex 可选的显示与调用元数据 | Codex 集成 |
+| `assets/`、`README*`、`LICENSE` | 仓库展示与项目说明 | 运行诊断时不需要 |
 
 所有题目均为本工具原创撰写，不是 CFA 协会的官方考试内容——测试的是标准的、公开的金融概念（如久期、看跌看涨期权平价、杜邦分析等），不涉及任何专有考题。
 
