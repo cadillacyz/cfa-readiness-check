@@ -6,7 +6,7 @@
 
 **中文版:** [README.zh-CN.md](README.zh-CN.md)
 
-A free [Claude Skill](https://www.anthropic.com/news/skills) that quizzes you on CFA Level I material, weights follow-up questions toward the topics you're actually weak in (using CFA Institute's own published exam weights), and gives you a prioritized study plan — all inside your own AI agent, with nothing sent anywhere else.
+A free skills that quizzes you on CFA Level I material, weights follow-up questions toward the topics you're actually weak in (using CFA Institute's own published exam weights), and gives you a prioritized study plan — all inside your own AI agent, with nothing sent anywhere else.
 
 > Not affiliated with, endorsed by, or sponsored by CFA Institute. CFA® is a registered trademark owned exclusively by CFA Institute. This is an independent, unofficial practice tool.
 
