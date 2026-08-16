@@ -1,0 +1,4 @@
+interface:
+  display_name: "CFA® Level I Readiness Check (Unofficial)"
+  short_description: "Free, unofficial weighted diagnostic and study plan for the CFA Program Level I exam — not affiliated with or endorsed by CFA Institute."
+  default_prompt: "Use $cfa-readiness-check to assess my CFA Level I readiness and tell me what to study next."
