@@ -6,7 +6,9 @@
 
 **中文版:** [README.zh-CN.md](README.zh-CN.md)
 
-A free [Claude Skill](https://www.anthropic.com/news/skills) that quizzes you on CFA Level I material, weights follow-up questions toward the topics you're actually weak in (using CFA Institute's own published exam weights), and gives you a prioritized study plan — all inside your own AI agent, with nothing sent anywhere else.
+An agent-neutral skill that quizzes you on CFA Level I material, weights follow-up questions toward the topics where you show the most uncertainty, and gives you a prioritized study plan using CFA Institute's published topic weights.
+
+The core is plain Markdown and local reference files rather than code tied to one model provider. It can be used directly by folder-based skill systems such as OpenAI Codex and Claude Skills-compatible clients, and adapted to other AI agents that support reusable instructions and local resources.
 
 > Not affiliated with, endorsed by, or sponsored by CFA Institute. CFA® is a registered trademark owned exclusively by CFA Institute. This is an independent, unofficial practice tool.
 
@@ -18,28 +20,43 @@ A free [Claude Skill](https://www.anthropic.com/news/skills) that quizzes you on
 
 It never predicts an official score, percentile, or pass probability — this is a directional signal, not a substitute for full mock exams and the official curriculum.
 
-## Why it's private
+## Data handling
 
-The whole thing runs inside your own conversation with your own AI agent. Nothing about your answers is collected, stored, or sent to any server. The question bank and scoring logic live entirely in this repo's files.
+This repository has no backend, account system, analytics, or telemetry, and it does not independently collect or transmit your answers. The question bank and diagnostic logic live in local files and the check runs in your AI conversation.
 
-## How to use it
+Your chosen AI application or model provider may still process, retain, or transmit conversation content under its own settings and privacy policy. Review those terms before sharing personal or sensitive information.
 
-**Claude (Claude Code, Claude Desktop, or any Claude Skills-compatible client):**
+## Compatibility and installation
+
+Keep `SKILL.md`, `questions.md`, and `references/` together. The core diagnostic does not require a platform-specific API or external service.
+
+### OpenAI Codex
 
 1. Clone or download this repo.
-2. Copy the whole folder into your skills directory, e.g. `~/.claude/skills/cfa-readiness-check/` (keep `SKILL.md`, `questions.md`, and `references/` together).
+2. Copy the whole folder to `$CODEX_HOME/skills/cfa-readiness-check/`. If `CODEX_HOME` is not set, use `~/.codex/skills/cfa-readiness-check/`.
 3. In a fresh conversation, say something like *"quiz me on CFA Level I"* or *"how ready am I for the CFA exam."*
 
-**Other agent platforms:** see `agents/openai.yaml` for an example manifest; adapt the same `SKILL.md` instructions to your platform's skill/tool format.
+The optional `agents/openai.yaml` file supplies Codex-facing display metadata; it does not change the core diagnostic.
+
+### Claude Skills-compatible clients
+
+1. Clone or download this repo.
+2. Copy the whole folder to `~/.claude/skills/cfa-readiness-check/` or the skill directory used by your client.
+3. Start a fresh conversation and ask to check your CFA Level I readiness.
+
+### Other AI agents
+
+If your agent supports folder-based skills or reusable instruction packages, add this folder through its documented skill mechanism. Otherwise, load `SKILL.md` as the operating instructions and make `questions.md` and `references/` available as supporting context. Exact discovery, tool, and manifest formats vary by platform, so compatibility outside Codex and Claude-compatible clients is not automatic.
 
 ## What's in this repo
 
-| File | Purpose |
-|---|---|
-| `SKILL.md` | The full instructions the agent follows to run the diagnostic and build the report |
-| `questions.md` | 60 original questions (20 coverage-scan + 40 adaptive pool), each with the correct answer and a short explanation |
-| `references/exam-weights.md` | Official CFA Institute Level I topic weight ranges, sourced and dated, used to prioritize the adaptive stage |
-| `agents/openai.yaml` | Example manifest for non-Claude agent platforms |
+| Path | Role | Platform dependency |
+|---|---|---|
+| `SKILL.md` | Instructions for running the diagnostic and building the report | Agent-neutral core |
+| `questions.md` | 60 original questions: 20 coverage-scan questions and a 40-question adaptive pool | Agent-neutral core |
+| `references/exam-weights.md` | Sourced and dated CFA Institute Level I topic-weight ranges | Agent-neutral core |
+| `agents/openai.yaml` | Optional display and invocation metadata for OpenAI Codex | Codex integration |
+| `assets/`, `README*`, `LICENSE` | Repository presentation and project documentation | Not required by the diagnostic |
 
 All questions were written specifically for this tool and are not CFA Institute exam content — they test standard, publicly documented finance concepts (duration, put-call parity, DuPont analysis, and so on), not any proprietary exam item.
 
